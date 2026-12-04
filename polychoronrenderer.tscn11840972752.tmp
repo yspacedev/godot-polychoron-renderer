@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://q0ycm0fnew3k"]
+
+[ext_resource type="Script" uid="uid://dak8n31uchbpu" path="res://polychoronRenderer.gd" id="1_nl6bm"]
+[ext_resource type="Script" uid="uid://dbl7om3hr2f66" path="res://arrayMeshTest.gd" id="2_6ep6s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hsxg1"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0.75686276, 0.49019608, 1, 0.32941177)
+emission_energy_multiplier = 0.36
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5fvdp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ep6s"]
+albedo_color = Color(0, 1, 0.13333344, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pwaq2"]
+
+[node name="Node3D" type="Node3D" unique_id=1209574643]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2090874205]
+transform = Transform3D(1, 0, 0, 0, 0.97015005, 0.24250534, 0, -0.24250534, 0.97015005, 0.00439292, 0.9876917, 2.326986)
+fov = 70.9126
+
+[node name="Polychoron" type="MeshInstance3D" parent="." unique_id=1812886443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5498105, 0)
+material_override = SubResource("StandardMaterial3D_hsxg1")
+mesh = SubResource("ArrayMesh_5fvdp")
+script = ExtResource("1_nl6bm")
+off_file = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1509253074]
+material_override = SubResource("StandardMaterial3D_6ep6s")
+mesh = SubResource("ArrayMesh_pwaq2")
+script = ExtResource("2_6ep6s")
+rings = 20
+radial_segments = 10
+radius = 0.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=889668281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.8521097)

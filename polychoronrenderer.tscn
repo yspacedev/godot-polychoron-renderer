@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://q0ycm0fnew3k"]
+
+[ext_resource type="Script" uid="uid://dbl7om3hr2f66" path="res://arrayMeshTest.gd" id="2_6ep6s"]
+[ext_resource type="PackedScene" uid="uid://f5mb6y1byg8p" path="res://polychoron4D.tscn" id="2_rhavm"]
+[ext_resource type="Script" uid="uid://btaynuc6cjrrp" path="res://mesh_instance_3d_3.gd" id="3_rhavm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ep6s"]
+albedo_color = Color(0, 1, 0.13333344, 1)
+metallic_specular = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pwaq2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rhavm"]
+albedo_color = Color(0.54662395, 0.71423614, 0.9151192, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_voy6q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwaq2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_6ep6s"]
+
+[node name="Node3D" type="Node3D" unique_id=1209574643]
+
+[node name="MainCamera" type="Camera3D" parent="." unique_id=2090874205]
+transform = Transform3D(1, 0, 0, 0, 0.97015005, 0.24250534, 0, -0.24250534, 0.97015005, 0.00439292, 1.4226282, 2.8388808)
+fov = 70.9126
+
+[node name="ProceduralSphere" type="MeshInstance3D" parent="." unique_id=1509253074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.945861, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_6ep6s")
+mesh = SubResource("ArrayMesh_pwaq2")
+script = ExtResource("2_6ep6s")
+rings = 20
+radial_segments = 10
+radius = 0.5
+surfaceColor = Color(0.8689887, 0.31882957, 0.4168536, 0.65882355)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=889668281]
+transform = Transform3D(1, 0, 0, 0, 0.9711194, 0.23859423, 0, -0.23859423, 0.9711194, 0, 2.9692671, 3.8521097)
+
+[node name="Polychoron4D" parent="." unique_id=1420731663 instance=ExtResource("2_rhavm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7039144, 0)
+surfaceColor = Color(0.8411999, 0.396, 0.9, 0.2627451)
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=1575692044]
+transform = Transform3D(10.079478, 0, 0, 0, 1, 0, 0, 0, 11.420737, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_rhavm")
+mesh = SubResource("PlaneMesh_voy6q")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=227716173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5289744, 0)
+visible = false
+layers = 16385
+material_override = SubResource("StandardMaterial3D_pwaq2")
+mesh = SubResource("SphereMesh_6ep6s")
+script = ExtResource("3_rhavm")

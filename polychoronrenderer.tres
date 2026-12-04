@@ -1,0 +1,9 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dxlw2l657cvro"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_mphiy"]
+input_name = "screen_uv"
+
+[resource]
+nodes/fragment/0/position = Vector2(700, 100)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_mphiy")
+nodes/fragment/2/position = Vector2(-80, 360)

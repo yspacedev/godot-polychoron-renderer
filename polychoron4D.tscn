@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://f5mb6y1byg8p"]
+
+[ext_resource type="Script" uid="uid://bwnkl886drbg0" path="res://polychoron_4d.gd" id="1_f2l5b"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_voy6q"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pwaq2"]
+
+[node name="Polychoron4D" type="Node3D" unique_id=1420731663]
+script = ExtResource("1_f2l5b")
+geometry_file = "res://geometry/tesseract.off"
+surfaceColor = Color(0.8411999, 0.396, 0.9, 0.53333336)
+
+[node name="EdgeMesh" type="MeshInstance3D" parent="." unique_id=1323493145]
+unique_name_in_owner = true
+mesh = SubResource("ArrayMesh_voy6q")
+
+[node name="FaceMesh" type="MeshInstance3D" parent="." unique_id=196588853]
+unique_name_in_owner = true
+mesh = SubResource("ArrayMesh_pwaq2")
